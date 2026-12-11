@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { UserSummary } from "../shared/types";
-import { api } from "./api/client";
+import { api, SESSION_FORBIDDEN_EVENT } from "./api/client";
 import { Layout } from "./components/Layout";
 import { EmptyState } from "./components/EmptyState";
 import { LoginPage } from "./pages/LoginPage";
@@ -37,6 +37,25 @@ export function App() {
       });
     return () => {
       active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const refreshSession = () => {
+      api
+        .me()
+        .then((response) => {
+          if (active) setUser(response.user);
+        })
+        .catch(() => {
+          if (active) setUser(null);
+        });
+    };
+    window.addEventListener(SESSION_FORBIDDEN_EVENT, refreshSession);
+    return () => {
+      active = false;
+      window.removeEventListener(SESSION_FORBIDDEN_EVENT, refreshSession);
     };
   }, []);
 

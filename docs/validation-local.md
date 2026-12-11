@@ -6,13 +6,13 @@ Fecha de ejecución: 2026-12-11. Datos y cuentas usados: ficticios.
 
 - Se revisaron en Chrome local, a 1440 × 900 px y 390 × 844 px, el acceso, las cinco rutas principales y el detalle de solicitud del estudiante, las cuatro rutas principales y el detalle del profesional, y el asistente abierto en ambos roles. En todas las rutas revisadas se comprobó ausencia de desbordamiento horizontal. El login mostró un único escudo con su proporción original, la navegación indicó el módulo activo y los formularios y acciones permanecieron visibles.
 - La Mesa DBU se presentó como tabla en escritorio y como filas apiladas en móvil. El detalle profesional mostró los cuatro estados, cita y derivación por separado. El chatbot simulado respondió a una consulta ficticia de cada rol con mensajes diferenciados. La revisión visual no sustituye una evaluación externa de usabilidad ni amplía la afirmación de cobertura exhaustiva de SC-004.
-- Después de los ajustes: `npm test -- --reporter=dot` aprobó 47/47 pruebas en 13 archivos; `npm run typecheck` terminó sin errores; `npm run build` terminó correctamente para Worker y activos del cliente. No se hizo despliegue ni inferencia real de Workers AI.
+- Tras el ajuste de sincronización de sesión (T073), `npm test` aprobó 49 pruebas en 14 archivos; `npm run typecheck` terminó sin errores y `npm run build` compiló correctamente Worker y activos del cliente. La prueba local confirma que una respuesta `403 FORBIDDEN` refresca `/api/me` y cambia al portal del rol vigente.
 
 ## Comprobaciones ejecutadas
 
 | Comprobación | Resultado observado |
 |---|---|
-| `npm test -- --reporter=dot` | Aprobado en esta ejecucion: 13 archivos, 47 pruebas. Incluye matriz REST SC-004. |
+| `npm test` | Aprobado en esta ejecución: 14 archivos, 49 pruebas. Incluye matriz REST SC-004 y sincronización de sesión ante cambio entre pestañas. |
 | `npm run typecheck` | Aprobado: `tsc --noEmit`, sin errores. |
 | `npm run build` | Aprobado: compilación del Worker y los activos estáticos con `cf build`. No despliega. |
 | Inicio local por `npm run dev` | Aprobado: `http://localhost:5173`, sin proxy a bindings remotos. |

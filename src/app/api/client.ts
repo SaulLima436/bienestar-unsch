@@ -10,6 +10,8 @@ import type {
   UserSummary,
 } from "../../shared/types";
 
+export const SESSION_FORBIDDEN_EVENT = "bienestar:session-forbidden";
+
 export class ApiClientError extends Error {
   constructor(
     public status: number,
@@ -37,6 +39,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   if (!response.ok) {
     const error = (body as { error?: { code?: string; message?: string } })?.error;
+    if (response.status === 403 && error?.code === "FORBIDDEN" && typeof window !== "undefined") {
+      window.dispatchEvent(new Event(SESSION_FORBIDDEN_EVENT));
+    }
     throw new ApiClientError(
       response.status,
       error?.code ?? "ERROR",
